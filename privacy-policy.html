@@ -1,0 +1,628 @@
+<title>Privacidad TrueGuard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f5f7f5;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --ink: #1a231f;
+    --ink-muted: #55635c;
+    --ink-faint: #8a978f;
+    --border: #dee5e0;
+    --border-strong: #c4cdc6;
+    --accent: #1f6f5c;
+    --accent-strong: #143f35;
+    --accent-tint: #e6f0ec;
+    --callout-bg: #fbf3d9;
+    --callout-border: #dcb84c;
+    --callout-ink: #5c4a12;
+    --shadow: 0 1px 2px rgba(20, 30, 25, 0.04), 0 8px 24px rgba(20, 30, 25, 0.05);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121613;
+      --surface: #181d19;
+      --surface-raised: #1e2420;
+      --ink: #e8ede9;
+      --ink-muted: #a6b2ab;
+      --ink-faint: #6d7970;
+      --border: #2a322c;
+      --border-strong: #3a443c;
+      --accent: #5bbfa1;
+      --accent-strong: #8fd8c0;
+      --accent-tint: #1c2b26;
+      --callout-bg: #2c2711;
+      --callout-border: #7a6423;
+      --callout-ink: #e8d998;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121613;
+    --surface: #181d19;
+    --surface-raised: #1e2420;
+    --ink: #e8ede9;
+    --ink-muted: #a6b2ab;
+    --ink-faint: #6d7970;
+    --border: #2a322c;
+    --border-strong: #3a443c;
+    --accent: #5bbfa1;
+    --accent-strong: #8fd8c0;
+    --accent-tint: #1c2b26;
+    --callout-bg: #2c2711;
+    --callout-border: #7a6423;
+    --callout-ink: #e8d998;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-strong); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  h1, h2, h3 {
+    font-family: "Source Serif 4", Georgia, serif;
+    color: var(--ink);
+    text-wrap: balance;
+    line-height: 1.2;
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ---------- Header ---------- */
+
+  header.masthead {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .masthead-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.1rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .masthead-meta {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- Layout ---------- */
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.75rem 1.75rem 6rem;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 700px);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 880px) {
+    .page { grid-template-columns: 1fr; padding-top: 2rem; }
+    nav.toc { display: none; }
+  }
+
+  nav.toc {
+    position: sticky;
+    top: 2rem;
+  }
+
+  nav.toc h2 {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    margin: 0 0 0.9rem;
+  }
+
+  nav.toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    border-left: 2px solid var(--border);
+  }
+
+  nav.toc a {
+    display: block;
+    padding: 0.1rem 0 0.1rem 0.9rem;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+
+  nav.toc a:hover { color: var(--accent-strong); border-left-color: var(--accent); }
+
+  main { min-width: 0; }
+
+  main > .lede {
+    font-size: 1.08rem;
+    color: var(--ink-muted);
+    max-width: 62ch;
+  }
+
+  section {
+    padding-top: 2.6rem;
+    margin-top: 2.6rem;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 1.5rem;
+  }
+
+  section:first-of-type { border-top: none; margin-top: 1.8rem; padding-top: 0; }
+
+  section h2 {
+    font-size: 1.5rem;
+    margin: 0 0 0.2rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+
+  section h2 .num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    font-weight: 500;
+  }
+
+  section h3 {
+    font-size: 1.05rem;
+    margin: 1.6rem 0 0.5rem;
+    color: var(--accent-strong);
+  }
+
+  section p, section li { max-width: 68ch; color: var(--ink); }
+  section p { margin: 0.85rem 0; }
+  section ul, section ol.plain { margin: 0.85rem 0; padding-left: 1.3rem; }
+  section li { margin: 0.4rem 0; }
+
+  strong { color: var(--ink); }
+
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.86em;
+    background: var(--accent-tint);
+    color: var(--accent-strong);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+  }
+
+  .callout {
+    background: var(--callout-bg);
+    border: 1px solid var(--callout-border);
+    color: var(--callout-ink);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    font-size: 0.95rem;
+    margin: 1.4rem 0;
+  }
+
+  .callout strong { color: inherit; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 1.5rem 1.6rem;
+    margin: 1.2rem 0;
+  }
+
+  .card h3 { margin-top: 0; }
+
+  .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0; }
+
+  .badge {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.74rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: 100px;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-muted);
+    background: var(--surface);
+  }
+
+  .badge.no { color: var(--accent-strong); border-color: var(--accent); background: var(--accent-tint); }
+
+  /* ---------- Data table ---------- */
+
+  .table-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 10px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: var(--surface);
+    min-width: 640px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  thead th {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    background: var(--accent-tint);
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  td.tag {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.82rem;
+    color: var(--accent-strong);
+    white-space: nowrap;
+  }
+
+  /* ---------- Deletion section ---------- */
+
+  .deletion-steps { list-style: none; margin: 1rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+
+  .deletion-steps li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    max-width: none;
+  }
+
+  .step-index {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-strong);
+    background: var(--accent-tint);
+    border-radius: 50%;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .contact-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-box a.email {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+
+  footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1.75rem 3rem;
+    color: var(--ink-faint);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M16 2.5 27 6.5V15c0 8.2-5.1 13.6-11 14.5C10.1 28.6 5 23.2 5 15V6.5L16 2.5Z" fill="var(--accent)" opacity="0.16"/>
+        <path d="M16 2.5 27 6.5V15c0 8.2-5.1 13.6-11 14.5C10.1 28.6 5 23.2 5 15V6.5L16 2.5Z" stroke="var(--accent-strong)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M11.5 15.6 14.6 18.7 20.8 12" stroke="var(--accent-strong)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      TrueGuard
+    </div>
+    <div class="masthead-meta">v0.1 · borrador previo al lanzamiento · actualizado 22 ago 2026</div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="Contenido">
+    <h2>En esta página</h2>
+    <ol>
+      <li><a href="#quienes-somos">Quiénes somos</a></li>
+      <li><a href="#que-recolectamos">Qué datos recolectamos</a></li>
+      <li><a href="#para-que">Para qué los usamos</a></li>
+      <li><a href="#con-quien">Con quién se comparten</a></li>
+      <li><a href="#retencion">Cuánto se conservan</a></li>
+      <li><a href="#derechos">Tus derechos</a></li>
+      <li><a href="#eliminar-cuenta">Eliminar tu cuenta</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+      <li><a href="#menores">Menores de edad</a></li>
+      <li><a href="#cambios">Cambios a esta política</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Política de privacidad</p>
+    <h1 style="font-size: 2.1rem; margin: 0.3rem 0 0.9rem;">Cómo TrueGuard trata tus datos</h1>
+    <p class="lede">
+      TrueGuard identifica y bloquea llamadas de spam usando reportes de su propia comunidad
+      de usuarios. Esta página explica, en español simple, qué información recolectamos,
+      para qué la usamos y cómo puedes controlarla — incluyendo cómo eliminar tu cuenta por
+      completo.
+    </p>
+
+    <div class="callout">
+      <strong>Nota de versión:</strong> TrueGuard todavía no está publicada en Google Play.
+      Este documento describe el diseño de privacidad de la app tal como está construida hoy
+      y se actualizará antes del lanzamiento si el producto cambia. No sustituye asesoría legal.
+    </div>
+
+    <section id="quienes-somos">
+      <h2><span class="num">01</span> Quiénes somos</h2>
+      <p>
+        TrueGuard es desarrollada por Santiago Aragón, como responsable del tratamiento de los
+        datos personales descritos en esta política. Para cualquier solicitud relacionada con
+        tus datos, escribe a
+        <a href="mailto:santiago.aragonsistemas@gmail.com">santiago.aragonsistemas@gmail.com</a>.
+      </p>
+    </section>
+
+    <section id="que-recolectamos">
+      <h2><span class="num">02</span> Qué datos recolectamos</h2>
+      <p>Solo recolectamos lo mínimo necesario para que la identificación de spam funcione.</p>
+
+      <h3>De tu cuenta</h3>
+      <p>
+        Inicias sesión con <strong>Google Sign-In</strong>. Recibimos tu nombre, dirección de
+        correo y foto de perfil de Google — nada más. No te pedimos contraseña propia, ni tu
+        número de teléfono, ni acceso a tu lista de contactos.
+      </p>
+
+      <h3>De tu actividad</h3>
+      <p>
+        Cuando reportas un número como spam, guardamos: el número reportado, el país, la
+        categoría que elegiste (telemercadeo, estafa, robollamada, acoso u otro) y la fecha.
+        Puedes ver tu propio historial de reportes dentro de la app.
+      </p>
+
+      <h3>De terceros (números que te llaman)</h3>
+      <p>
+        La base de números reportados por la comunidad contiene números de teléfono, categoría
+        y un puntaje de spam agregado (<code>spam_score</code>). <strong>Nunca</strong> guardamos
+        el nombre de quien llama, el contenido de la llamada, ni tu ubicación.
+      </p>
+
+      <div class="badge-row">
+        <span class="badge no">No accedemos a tu registro de llamadas</span>
+        <span class="badge no">No leemos tus contactos</span>
+        <span class="badge no">No grabamos audio</span>
+        <span class="badge no">No usamos tu ubicación</span>
+      </div>
+
+      <p>
+        La identificación de llamadas usa el rol nativo de Android
+        <code>ROLE_CALL_SCREENING</code> (a través de <code>CallScreeningService</code>), que tú
+        activas explícitamente desde un diálogo del propio sistema operativo — no un permiso
+        que la app se otorgue a sí misma.
+      </p>
+    </section>
+
+    <section id="para-que">
+      <h2><span class="num">03</span> Para qué usamos tus datos</h2>
+      <ul>
+        <li>Identificar, al recibir una llamada, si el número está reportado como spam.</li>
+        <li>Calcular y actualizar el <code>spam_score</code> de un número cuando se reporta.</li>
+        <li>Mostrarte tu propio historial de reportes.</li>
+        <li>Mantener tu sesión iniciada y asociar tus reportes a tu cuenta.</li>
+      </ul>
+      <p>No usamos tus datos para publicidad ni para elaborar perfiles con fines comerciales.</p>
+    </section>
+
+    <section id="con-quien">
+      <h2><span class="num">04</span> Con quién se comparten</h2>
+      <p>No vendemos datos ni los compartimos con anunciantes. Se comparten únicamente con:</p>
+      <ul>
+        <li>
+          <strong>Supabase</strong> (infraestructura de base de datos y autenticación) —
+          actúa como encargado del tratamiento, alojando la base de datos en servidores en
+          Brasil (región sa-east-1).
+        </li>
+        <li>
+          <strong>Google</strong> — como proveedor del inicio de sesión (Google Sign-In).
+        </li>
+      </ul>
+      <p>
+        Otros usuarios de TrueGuard nunca ven quién reportó un número — solo ven el
+        <code>spam_score</code> agregado.
+      </p>
+    </section>
+
+    <section id="retencion">
+      <h2><span class="num">05</span> Cuánto tiempo se conservan</h2>
+      <p>
+        Los datos de tu cuenta y tu historial de reportes se conservan mientras tu cuenta esté
+        activa. Si eliminas tu cuenta (ver sección siguiente), se borra tu perfil y se
+        desvincula tu identidad de los reportes que hiciste.
+      </p>
+      <p>
+        El número de teléfono reportado en sí — sin ningún dato que identifique a quién lo
+        reportó — puede permanecer en la base agregada de spam, porque sostiene la utilidad de
+        seguridad para el resto de la comunidad. Esto se explica de forma transparente aquí, tal
+        como lo exige la política de datos de usuario de Google Play.
+      </p>
+    </section>
+
+    <section id="derechos">
+      <h2><span class="num">06</span> Tus derechos</h2>
+      <p>
+        Como titular de tus datos personales, bajo la Ley 1581 de 2012 de Colombia
+        (Ley de Protección de Datos Personales / Habeas Data), tienes derecho a:
+      </p>
+      <ul>
+        <li>Conocer, actualizar y rectificar tus datos personales.</li>
+        <li>Solicitar prueba de la autorización que nos diste.</li>
+        <li>Ser informado sobre el uso que le hemos dado a tus datos.</li>
+        <li>Revocar la autorización y/o solicitar la supresión de tus datos.</li>
+        <li>
+          Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) por
+          infracciones a la ley.
+        </li>
+      </ul>
+      <p>
+        Puedes ejercer cualquiera de estos derechos escribiendo a
+        <a href="mailto:santiago.aragonsistemas@gmail.com">santiago.aragonsistemas@gmail.com</a>
+        o eliminando tu cuenta directamente (siguiente sección).
+      </p>
+    </section>
+
+    <section id="eliminar-cuenta">
+      <h2><span class="num">07</span> Eliminar tu cuenta y tus datos</h2>
+      <p>Puedes eliminar tu cuenta de dos formas:</p>
+
+      <div class="card">
+        <h3>Desde la app</h3>
+        <ol class="deletion-steps">
+          <li><span class="step-index">1</span> Abre TrueGuard y entra a <strong>Ajustes</strong>.</li>
+          <li><span class="step-index">2</span> Toca <strong>Cuenta → Eliminar mi cuenta</strong>.</li>
+          <li><span class="step-index">3</span> Confirma. Tu perfil y tu historial de reportes se eliminan de inmediato.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>Sin tener la app instalada</h3>
+        <div class="contact-box">
+          <p style="margin:0; max-width: 46ch;">
+            Escríbenos desde el correo de Google con el que iniciabas sesión, con el asunto
+            <strong>«Eliminar mi cuenta TrueGuard»</strong>. Confirmamos y eliminamos tus datos
+            en un plazo máximo de 15 días hábiles.
+          </p>
+          <a class="email" href="mailto:santiago.aragonsistemas@gmail.com?subject=Eliminar%20mi%20cuenta%20TrueGuard">
+            santiago.aragonsistemas@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <p>
+        Al eliminar tu cuenta se borran: tu perfil (nombre, correo, foto), tu sesión y el
+        vínculo entre tu identidad y los números que reportaste. Como se explica en «Cuánto
+        tiempo se conservan», el número reportado puede permanecer en la base agregada de
+        spam, ya desvinculado de ti.
+      </p>
+    </section>
+
+    <section id="seguridad">
+      <h2><span class="num">08</span> Seguridad</h2>
+      <ul>
+        <li>Toda comunicación entre la app y el backend viaja cifrada (HTTPS/TLS).</li>
+        <li>
+          La base de datos usa seguridad a nivel de fila (RLS): ningún usuario puede leer los
+          reportes de otro, y ninguna escritura ocurre fuera de las funciones controladas del
+          backend.
+        </li>
+        <li>No almacenamos contraseñas propias — la autenticación la maneja Google.</li>
+      </ul>
+    </section>
+
+    <section id="menores">
+      <h2><span class="num">09</span> Menores de edad</h2>
+      <p>
+        TrueGuard no está dirigida a menores de edad y no recolecta a sabiendas datos de
+        menores de 13 años.
+      </p>
+    </section>
+
+    <section id="cambios">
+      <h2><span class="num">10</span> Cambios a esta política</h2>
+      <p>
+        Si esta política cambia de forma relevante, lo indicaremos dentro de la app y
+        actualizaremos la fecha en la parte superior de esta página.
+      </p>
+    </section>
+
+    <section id="contacto">
+      <h2><span class="num">11</span> Contacto</h2>
+      <div class="card contact-box">
+        <p style="margin:0;">¿Preguntas sobre esta política o tus datos?</p>
+        <a class="email" href="mailto:santiago.aragonsistemas@gmail.com">
+          santiago.aragonsistemas@gmail.com
+        </a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  TrueGuard — política de privacidad. Página pensada para usarse como URL pública en la ficha
+  de Google Play y como recurso de solicitud de eliminación de cuenta.
+</footer>
